@@ -1,0 +1,16 @@
+<h2>Buscar usuarios</h2>
+
+<input type="text" [(ngModel)]="term" placeholder="Escribe un nombre" />
+<button (click)="search()">Buscar</button>
+
+<div *ngIf="results.length > 0; else noResults">
+  <div *ngFor="let user of results" class="user">
+    <img [src]="user.profilePhoto" width="60" style="border-radius: 50%; margin: 5px;">
+    <strong>{{ user.username }}</strong>
+  </div>
+</div>
+
+<ng-template #noResults>
+  <p>No se encontraron usuarios.</p>
+</ng-template>
+

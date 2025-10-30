@@ -1,0 +1,61 @@
+.profile-container {
+  max-width: 600px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.profile-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.edit-section input,
+.edit-section textarea {
+  display: block;
+  width: 90%;
+  margin: 10px auto;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.logout-btn {
+  background-color: #e74c3c;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.logout-btn:hover {
+  background-color: #c0392b;
+}
+
+.post {
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.post-image {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+
+
+
+

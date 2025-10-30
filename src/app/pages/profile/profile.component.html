@@ -1,0 +1,44 @@
+<app-navbar></app-navbar>
+
+<div class="profile-container">
+  <h2>Perfil de {{ currentUser?.username }}</h2>
+  
+  <!-- Botón de cerrar sesión -->
+  <button (click)="logout()" class="logout-btn">Cerrar sesión</button>
+
+  <div class="profile-info">
+    <img
+      [src]="currentUser?.profilePhoto || 'assets/default-profile.png'"
+      alt="Foto de perfil"
+      class="profile-photo"
+    />
+    <input type="file" (change)="onProfilePhotoSelected($event)" />
+
+    <div class="edit-section">
+      <input [(ngModel)]="currentUser.username" placeholder="Nombre de usuario" />
+      <textarea
+        [(ngModel)]="currentUser.description"
+        placeholder="Descripción"
+      ></textarea>
+      <button (click)="saveProfile()">Guardar cambios</button>
+    </div>
+  </div>
+
+  <h3>Mis publicaciones</h3>
+  <div *ngIf="userPosts.length > 0; else noPosts">
+    <div *ngFor="let post of userPosts" class="post">
+      <img *ngIf="post.image" [src]="post.image" alt="Post" class="post-image" />
+      <p>{{ post.text }}</p>
+    </div>
+  </div>
+  <ng-template #noPosts>
+    <p>No has publicado nada aún.</p>
+  </ng-template>
+</div>
+
+
+
+
+
+
+

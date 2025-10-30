@@ -1,0 +1,48 @@
+<div class="feed-container">
+  <h2>Hola, {{ currentUser?.username }} 👋</h2>
+
+  <div class="new-post">
+    <textarea [(ngModel)]="description" placeholder="¿Qué estás pensando?"></textarea>
+
+    <input type="file" (change)="onImageSelected($event)" accept="image/*" />
+
+    <div *ngIf="selectedImage" class="preview">
+      <img [src]="selectedImage" alt="Vista previa" />
+    </div>
+
+    <button (click)="publish()">Publicar</button>
+  </div>
+
+  <hr />
+
+  <div class="posts">
+    <div *ngFor="let post of posts" class="post">
+      <div class="post-header">
+        <strong>{{ post.username }}</strong>
+        <span>{{ post.date }}</span>
+      </div>
+
+      <p>{{ post.description }}</p>
+
+      <img *ngIf="post.image" [src]="post.image" alt="Imagen del post" />
+
+      <div class="post-actions">
+        <button (click)="toggleLike(post)">
+          {{ hasLiked(post) ? '💔 Quitar Like' : '❤️ Me gusta' }}
+        </button>
+        <span>{{ post.likes }} likes</span>
+
+        <button *ngIf="post.username === currentUser.username" (click)="deletePost(post.id)">
+          🗑️ Eliminar
+        </button>
+      </div>
+
+      <hr />
+    </div>
+  </div>
+</div>
+
+
+
+
+

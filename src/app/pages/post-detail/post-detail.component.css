@@ -1,0 +1,20 @@
+.post-detail-container {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 25px;
+  background-color: #fdfdfd;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.post-detail-container h1 {
+  color: #5a2ea6;
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+.post-detail-container p {
+  color: #444;
+  font-size: 16px;
+  line-height: 1.6;
+}
